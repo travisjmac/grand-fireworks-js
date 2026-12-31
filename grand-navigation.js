@@ -1,0 +1,13 @@
+(()=>{
+ const script=document.currentScript,root=new URL('.',script.src),project=script.dataset.grandProject||'music';
+ const projects={fireworks:{name:'Grand Fireworks JS',repo:'grand-fireworks-js',workbench:'examples/guided-builder.html?mode=workbench'},backgrounds:{name:'Grand Backgrounds JS',repo:'grand-backgrounds-js',workbench:'playground.html'},music:{name:'Grand Music Player JS',repo:'grand-music-player-js',workbench:'workbench.html'}};
+ const current=projects[project]||projects.music;
+ document.querySelectorAll('nav.grand-projects').forEach(node=>node.remove());
+ const header=document.createElement('header');header.id='grand-site-navigation';header.innerHTML='<nav class="grand-suite-nav" aria-label="Grand projects"></nav><nav class="grand-page-nav" aria-label="Project pages"></nav>';
+ const suite=header.firstElementChild;for(const [key,item]of Object.entries(projects)){const link=document.createElement('a');link.textContent=item.name;link.href=key===project?new URL('index.html',root).href:'https://travisjmac.github.io/'+item.repo+'/';if(key===project)link.setAttribute('aria-current','page');suite.append(link);}
+ const about=document.createElement('section');about.id='grand-site-about';about.setAttribute('popover','auto');about.innerHTML='<h2>The Grand JS tools</h2><p>Browser tools by <a href="https://travisjmac.com/">Travis MacDonald</a>.</p><p>Grand Backgrounds supplies the backgrounds. Grand Fireworks supplies particle effects and firework text. Grand Music Player brings them together with your music.</p><h3>Source code</h3>'+Object.values(projects).map(item=>'<a href="https://github.com/travisjmac/'+item.repo+'">'+item.name+'</a>').join('')+'<button type="button" popovertarget="grand-site-about" popovertargetaction="hide">Close</button>';
+ const aboutButton=document.createElement('button');aboutButton.type='button';aboutButton.textContent='About';aboutButton.setAttribute('popovertarget',about.id);suite.append(aboutButton);
+ const path=location.pathname;let page=script.dataset.grandPage||(path.endsWith('detailed-config-guide.html')?'guide':path.endsWith('workbench.html')||path.endsWith('playground.html')||path.endsWith('guided-builder.html')?'workbench':'home');
+ for(const [key,label,href]of [['home','Start','index.html'],['guide','Guide + API','detailed-config-guide.html'],['workbench','Workbench',current.workbench]]){const link=document.createElement('a');link.href=new URL(href,root).href;link.textContent=label;if(key===page)link.setAttribute('aria-current','page');header.lastElementChild.append(link);}
+ document.body.prepend(header);document.body.append(about);document.body.classList.add('grand-navigation-ready');
+})();

@@ -1,0 +1,12 @@
+#grand-site-navigation{position:relative;z-index:12;display:block;width:100%;max-width:none;margin:0 0 24px;padding:0;border:0;border-bottom:1px solid #53617c;border-radius:0;background:#101629;color:#eff3ff;box-shadow:0 5px 24px #05081640;font:600 13px/1.35 system-ui}
+#grand-site-navigation nav{display:flex;justify-content:center;align-items:stretch;gap:0;width:100%;max-width:1200px;margin:0 auto;padding:0;text-shadow:none;flex-wrap:wrap}
+#grand-site-navigation :is(a,button){display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-right:1px solid #53617c66;border-radius:0;background:transparent;color:#d7dfef;text-decoration:none;box-shadow:none;font:inherit;cursor:pointer;white-space:normal;text-align:center}
+#grand-site-navigation .grand-suite-nav>a{flex:1}#grand-site-navigation .grand-suite-nav>button{min-width:92px}
+#grand-site-navigation :is(a,button):hover{background:#29344e;color:white}#grand-site-navigation :focus-visible{outline:2px solid #ffdb75;outline-offset:-4px}
+#grand-site-navigation .grand-suite-nav [aria-current]{background:#ffdb75;color:#201b10}
+#grand-site-navigation .grand-page-nav{border-top:1px solid #53617c66;background:#151e33;max-width:none}
+#grand-site-navigation .grand-page-nav a{min-height:38px;padding:7px 28px;border-bottom:3px solid transparent;font-size:12px}
+#grand-site-navigation .grand-page-nav [aria-current]{color:#ffdb75;border-bottom-color:#ffdb75;background:#212b42}
+.grand-navigation-ready :is(nav.section-nav,.project-switcher){display:none!important}
+#grand-site-about{width:min(460px,calc(100vw - 28px));padding:26px;border:1px solid #71809c;border-radius:10px;background:#131c30;color:#edf3ff;box-shadow:0 18px 70px #0008;font:15px/1.6 system-ui}#grand-site-about h2{margin-top:0;font-size:23px}#grand-site-about h3{font-size:14px;color:#ffdb75}#grand-site-about a{color:#a8caff}#grand-site-about>a{display:block;padding:5px 0}#grand-site-about button{margin-top:18px;padding:8px 16px;border:1px solid #71809c;border-radius:5px;background:#26334d;color:white}#grand-site-about::backdrop{background:#030716aa}
+@media(max-width:600px){#grand-site-navigation .grand-suite-nav{display:grid;grid-template-columns:1fr 1fr}#grand-site-navigation :is(a,button){padding:8px;min-height:44px;font-size:12px;border-bottom:1px solid #53617c66}#grand-site-navigation .grand-page-nav a{flex:1;padding:7px 8px;min-height:40px}#grand-site-navigation{margin-bottom:16px}}
